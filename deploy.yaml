@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vishnu-deployment
+  namespace: vishnu
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vishnu
+  template:
+    metadata:
+      labels:
+        app: vishnu
+    spec:
+      containers:
+        - name: vishnu-container
+          image: vishnutraingacr.azurecr.io/vishnuimage:16
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
