@@ -1,0 +1,27 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  dockerRegistryServiceConnection: 'a118802f-0ad3-4f9e-841f-186b7c236036'
+  containerRegistry: 'sreenivasulu-SP'
+  repository: 'vishnuimage'
+  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.sourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
+stages:
+  -  stage: buildstage
+     displayName: dockerbuildstage
+     jobs:
+      - job: buildjob
+        displayName: dockerbildjob
+        steps:
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'sreenivasulu-SP'
+               repository: 'vishnuimage'
+               command: 'buildAndPush'
+               Dockerfile: '**/Dockerfile'
