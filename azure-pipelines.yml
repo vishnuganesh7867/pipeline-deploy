@@ -35,8 +35,12 @@ stages:
             - task: KubernetesManifest@1
               inputs:
                 action: 'deploy'
-                connectionType: 'kubernetesServiceConnection'
-                kubernetesServiceConnection: 'vishnu-aks-vishnu'
-
+                connectionType: 'azureResourceManager'
+                azureSubscriptionConnection: 'Azure subscription 1(61d00a3e-7999-47d5-98cf-1ad357a75f2e)'
+                azureResourceGroup: 'anand-rg'
+                kubernetesCluster: 'anandtraining-aks'
+                useClusterAdmin: true
+                namespace: 'vishnu'
+                manifests: 'deploy.yaml'
 
 
