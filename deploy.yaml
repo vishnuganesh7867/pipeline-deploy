@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: vishnu-container
-          image: vishnutraingacr.azurecr.io/vishnuimage:16
+          image: vishnutraingacr.azurecr.io/vishnuimage:28
           imagePullPolicy: Always
           ports:
             - containerPort: 80
