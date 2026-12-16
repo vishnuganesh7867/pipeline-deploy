@@ -3,7 +3,7 @@ trigger:
 - main
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: 'ubuntu-latest'
 
 variables:
   dockerRegistryServiceConnection: 'vishnu-docker -sp'
@@ -75,3 +75,26 @@ stages:
           $(Build.SourcesDirectory)/deploy.yaml
           $(Build.SourcesDirectory)/clusterip.yaml
           $(Build.SourcesDirectory)/lb.yaml
+
+    - task: HelmInstaller@1
+      inputs:
+        helmVersionToInstall: '1.37'
+
+    - task: AzureCLI@3
+      inputs:
+        connectionType: 'azureRM'
+        azureSubscription: 'vishnu-arm-connection'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          # Add Helm repository
+                    helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+          
+                    # Update Helm repository
+                    helm repo update
+          
+                    # Install Ingress Controller
+                    helm upgrade --install ingress-nginx ingress-nginx/ingress-nginx \
+                      --namespace ingress-nginx \
+                      --set controller.replicaCount=2 \
+                      --set controller.service.type=LoadBalancer \
