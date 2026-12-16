@@ -45,5 +45,5 @@ stages:
                   $(Build.SourcesDirectory)/deploy.yaml
                   $(Build.SourcesDirectory)/clusterip.yaml
                   $(Build.SourcesDirectory)/lb.yaml
-                  $(Build.SourcesDirectory)ns.yaml'
+                  $(Build.SourcesDirectory)/ns.yaml'
 
