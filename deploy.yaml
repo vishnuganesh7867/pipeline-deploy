@@ -17,9 +17,7 @@ spec:
         - name: vishnu-container
 <<<<<<< HEAD
           image: anandacr01.azurecr.io/vishnuimage:latest
-=======
           image: anandacr01.azurecr.io/vishnuimage:$(Build.BuildId)
->>>>>>> 5175626 (changes files)
           imagePullPolicy: Always
           ports:
             - containerPort: 80
