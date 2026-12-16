@@ -98,3 +98,5 @@ stages:
                       --namespace ingress-nginx \
                       --set controller.replicaCount=2 \
                       --set controller.service.type=LoadBalancer \
+                      --wait \
+                      --timeout 10m
