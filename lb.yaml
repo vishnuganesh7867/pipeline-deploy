@@ -1,0 +1,14 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: vishnu-loadbalancer
+  namespace: vishnu
+spec:
+  type: LoadBalancer
+  selector:
+    app: vishnu
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
