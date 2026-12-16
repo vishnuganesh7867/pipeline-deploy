@@ -5,8 +5,8 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  dockerRegistryServiceConnection: 'a118802f-0ad3-4f9e-841f-186b7c236036'
-  containerRegistry: 'sreenivasulu-SP'
+  dockerRegistryServiceConnection: '895fdea3-5b71-4e37-8f94-cc6e47a6ff8e'
+  containerRegistry: 'vishnu-arm-connection'
   repository: 'vishnuimage'
   dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.sourcesDirectory)'
@@ -37,10 +37,13 @@ stages:
                 action: 'deploy'
                 connectionType: 'azureResourceManager'
                 azureSubscriptionConnection: 'Azure subscription 1(61d00a3e-7999-47d5-98cf-1ad357a75f2e)'
-                azureResourceGroup: 'anand-rg'
-                kubernetesCluster: 'anandtraining-aks'
+                azureResourceGroup: 'anand-rs'
+                kubernetesCluster: 'anand-aks'
                 useClusterAdmin: true
                 namespace: 'vishnu'
-                manifests: 'deploy.yaml'
-
+                manifests: |
+                  $(Build.SourcesDirectory)/deploy.yaml
+                  $(Build.SourcesDirectory)/clusterip.yaml
+                  $(Build.SourcesDirectory)/lb.yaml
+                  $(Build.SourcesDirectory)ns.yaml'
 
