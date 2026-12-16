@@ -78,7 +78,7 @@ stages:
 
     - task: HelmInstaller@1
       inputs:
-        helmVersionToInstall: '1.37'
+        helmVersionToInstall: '3.17.0'
 
     - task: AzureCLI@3
       inputs:
