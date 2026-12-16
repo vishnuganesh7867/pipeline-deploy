@@ -5,8 +5,8 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  dockerRegistryServiceConnection: '895fdea3-5b71-4e37-8f94-cc6e47a6ff8e'
-  containerRegistry: 'anandacr01'
+  dockerRegistryServiceConnection: '9ae9b176-6bf4-49f5-93a8-d1acfdd6f0d8'
+  containerRegistry: 'vishnu-docker -sp'
   repository: 'vishnuimage'
   dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.sourcesDirectory)'
@@ -21,7 +21,7 @@ stages:
         steps:
            - task: Docker@2
              inputs:
-               containerRegistry: 'anandacr01'
+               containerRegistry: 'vishnu-docker -sp'
                repository: 'vishnuimage'
                command: 'buildAndPush'
                Dockerfile: '**/Dockerfile'
