@@ -6,7 +6,7 @@ pool:
 
 variables:
   dockerRegistryServiceConnection: '895fdea3-5b71-4e37-8f94-cc6e47a6ff8e'
-  containerRegistry: 'vishnu-arm-connection'
+  containerRegistry: 'anandacr01'
   repository: 'vishnuimage'
   dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.sourcesDirectory)'
@@ -21,7 +21,7 @@ stages:
         steps:
            - task: Docker@2
              inputs:
-               containerRegistry: 'sreenivasulu-SP'
+               containerRegistry: 'anandacr01'
                repository: 'vishnuimage'
                command: 'buildAndPush'
                Dockerfile: '**/Dockerfile'
