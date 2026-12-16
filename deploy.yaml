@@ -15,7 +15,6 @@ spec:
     spec:
       containers:
         - name: vishnu-container
-<<<<<<< HEAD
           image: anandacr01.azurecr.io/vishnuimage:latest
           imagePullPolicy: Always
           ports:
