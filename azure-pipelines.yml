@@ -45,13 +45,13 @@ stages:
 # =====================================
 
 - stage: deploystage
-  displayName: 'AKS Deployment Stage'
+  displayName: 'AKSDeploymentStage'
   dependsOn: buildstage
   condition: succeeded()
 
   jobs:
   - job: aksdeployjob
-    displayName: 'Deploy Application to AKS'
+    displayName: 'DeployApplication to AKS'
 
     steps:
 
