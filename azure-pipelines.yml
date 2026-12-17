@@ -40,9 +40,6 @@ stages:
           $(tag)
           latest
 
-# =====================================
-# STAGE 2: AKS DEPLOYMENT
-# =====================================
 
 - stage: deploystage
   displayName: 'AKSDeploymentStage'
@@ -51,11 +48,9 @@ stages:
 
   jobs:
   - job: aksdeployjob
-    displayName: 'DeployApplication to AKS'
+    displayName: 'Deploy Application to AKS'
 
     steps:
-
-    # STEP 1: CREATE APPLICATION NAMESPACE
 
     - task: KubernetesManifest@1
       displayName: 'Create Namespace'
@@ -68,8 +63,6 @@ stages:
         useClusterAdmin: true
         manifests: |
           $(Build.SourcesDirectory)/ns.yaml
-
-    # STEP 2: DEPLOY APPLICATION
 
     - task: KubernetesManifest@1
       displayName: 'Deploy Application to AKS'
