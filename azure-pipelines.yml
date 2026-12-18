@@ -52,4 +52,6 @@ stages:
            azureSubscriptionConnection: 'Azure subscription 1(61d00a3e-7999-47d5-98cf-1ad357a75f2e)'
            azureResourceGroup: 'vishnu-rsg'
            kubernetesCluster: 'vishnu-aks'
-           namespace: 'jhvjhhj.yaml'
+           useClusterAdmin: true
+           namespace: 'dev'
+           manifests: '$(Build.SourcesDirectory)/deployment.yaml'
