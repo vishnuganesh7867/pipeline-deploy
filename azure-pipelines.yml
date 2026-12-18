@@ -54,4 +54,4 @@ stages:
            kubernetesCluster: 'vishnu-aks'
            useClusterAdmin: true
            namespace: 'dev'
-           manifests: '$(Build.SourcesDirectory)/deployment.yaml'
+           manifests: '$(Build.SourcesDirectory)/k8s/deployment.yaml'
