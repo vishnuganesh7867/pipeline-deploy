@@ -6,8 +6,8 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  dockerRegistryServiceConnection: 'vishnu-docker -sp'
-  azureServiceConnection: 'Azure subscription 1(61d00a3e-7999-47d5-98cf-1ad357a75f2e)'
+  dockerRegistryServiceConnection: 'anil-service'
+  container registry: 'azurergs.azurecr.io'
   repository: 'vishnuimage'
   dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
@@ -28,130 +28,28 @@ stages:
     displayName: 'Build Docker Image'
 
     steps:
-    - task: Docker@2
-      displayName: 'Build and Push Image to ACR'
-      inputs:
-        containerRegistry: '$(dockerRegistryServiceConnection)'
-        repository: '$(repository)'
-        command: 'buildAndPush'
-        Dockerfile: '$(dockerfilepath)'
-        buildContext: '$(buildContext)'
-        tags: |
-          $(tag)
-          latest
-
+       - task: Docker@2
+         inputs:
+           containerRegistry: 'anil-service'
+           repository: 'vishnuimage'
+           command: 'buildAndPush'
+           Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+           buildContext: '$(Build.SourcesDirectory)'
+          
 
 - stage: deploystage
-  displayName: 'AKSDeploymentStage'
-  dependsOn: buildstage
-  condition: succeeded()
+  displayName: 'deployment Stage'
 
   jobs:
-  - job: aksdeployjob
-    displayName: 'Deploy Application to AKS'
+  - job: deployjob
+    displayName: 'deplouyImage'
 
     steps:
-
-    - task: KubernetesManifest@1
-      displayName: 'Create Namespace'
-      inputs:
-        action: deploy
-        connectionType: azureResourceManager
-        azureSubscriptionEndpoint: '$(azureServiceConnection)'
-        azureResourceGroup: 'anand-rs'
-        kubernetesCluster: 'anand-aks'
-        useClusterAdmin: true
-        manifests: |
-          $(Build.SourcesDirectory)/ns.yaml
-
-    - task: KubernetesManifest@1
-      displayName: 'Deploy Application to AKS'
-      inputs:
-        action: deploy
-        connectionType: azureResourceManager
-        azureSubscriptionEndpoint: '$(azureServiceConnection)'
-        azureResourceGroup: 'anand-rs'
-        kubernetesCluster: 'anand-aks'
-        useClusterAdmin: true
-        namespace: 'vishnu'
-        manifests: |
-          $(Build.SourcesDirectory)/deploy.yaml
-          $(Build.SourcesDirectory)/clusterip.yaml
-          $(Build.SourcesDirectory)/lb.yaml
-        containers: |
-          $(acrLoginServer)/$(repository):$(tag)
-
-    # STEP 3: INSTALL HELM
-
-    - task: HelmInstaller@1
-      displayName: 'Install Helm'
-      inputs:
-        helmVersionToInstall: '3.17.0'
-
-    # STEP 4: CONNECT TO AKS AND INSTALL INGRESS
-
-    - task: AzureCLI@2
-      displayName: 'Install NGINX Ingress Controller'
-      inputs:
-        connectionType: 'azureRM'
-        azureSubscription: '$(azureServiceConnection)'
-        scriptType: 'bash'
-        scriptLocation: 'inlineScript'
-
-        inlineScript: |
-
-          set -e
-
-          echo "================================"
-          echo "CONNECTING TO AKS CLUSTER"
-          echo "================================"
-
-          az aks get-credentials \
-            --resource-group anand-rs \
-            --name anand-aks \
-            --overwrite-existing
-
-          echo "Checking AKS connection"
-
-          kubectl config current-context
-          kubectl get nodes
-
-          echo "================================"
-          echo "CREATING INGRESS NAMESPACE"
-          echo "================================"
-
-          kubectl create namespace ingress-nginx \
-            --dry-run=client -o yaml | kubectl apply -f -
-
-          echo "================================"
-          echo "ADDING HELM REPOSITORY"
-          echo "================================"
-
-          helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-
-          helm repo update
-
-          echo "================================"
-          echo "INSTALLING INGRESS CONTROLLER"
-          echo "================================"
-
-          helm upgrade --install ingress-nginx ingress-nginx/ingress-nginx \
-            --namespace ingress-nginx \
-            --set controller.replicaCount=2 \
-            --set controller.service.type=LoadBalancer \
-            --wait \
-            --timeout 10m
-
-          echo "================================"
-          echo "VERIFYING INGRESS INSTALLATION"
-          echo "================================"
-
-          kubectl get pods -n ingress-nginx
-
-          kubectl get svc -n ingress-nginx
-
-          kubectl get ingressclass
-
-          echo "================================"
-          echo "INGRESS INSTALLATION COMPLETED"
-          echo "================================"
+       - task: KubernetesManifest@1
+         inputs:
+           action: 'deploy'
+           connectionType: 'azureResourceManager'
+           azureSubscriptionConnection: 'Azure subscription 1(61d00a3e-7999-47d5-98cf-1ad357a75f2e)'
+           azureResourceGroup: 'vishnu-rsg'
+           kubernetesCluster: 'vishnu-aks'
+           namespace: 'jhvjhhj.yaml'
